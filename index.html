@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TVmaze — Blinkit Style</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+    <style>
+        /* ── Reset & Base ── */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #f8f9fc;
+            --bg-dark: #0c0f14;
+            --bg-card: #ffffff;
+            --bg-hover: #f1f3f7;
+            --bg-input: #f1f3f7;
+            --bg-accent: #ff6b35;
+            --bg-accent-hover: #e55a2b;
+            --bg-accent-light: #fff0eb;
+            --bg-green: #00b894;
+            --bg-green-light: #e6f9f3;
+            --bg-purple: #6c5ce7;
+            --bg-purple-light: #f0edff;
+            --bg-pink: #fd79a8;
+            --bg-pink-light: #fff0f5;
+            --text-primary: #1a1a2e;
+            --text-secondary: #5a6a7a;
+            --text-tertiary: #8a9aa8;
+            --text-inverse: #ffffff;
+            --text-dark: #0c0f14;
+            --border: #e8ecf2;
+            --border-focus: #ff6b35;
+            --radius: 12px;
+            --radius-sm: 8px;
+            --radius-full: 50px;
+            --shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.08);
+            --transition: all 0.2s ease;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text-primary);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            min-height: 100vh;
+            padding: 0 0 48px;
+            line-height: 1.5;
+        }
+
+        /* ── Scrollbar ── */
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d0d6de;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #b0b8c4;
+        }
+
+        /* ── Header (Blinkit style) ── */
+        .header {
+            background: var(--bg-dark);
+            padding: 16px 24px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            font-size: 28px;
+            line-height: 1;
+        }
+
+        .logo-text {
+            color: #ffffff;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text span {
+            color: var(--bg-accent);
+        }
+
+        .header-sub {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 12px;
+            font-weight: 400;
+            margin-left: 4px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        /* ── Tab Switcher (dark) ── */
+        .tab-group {
+            display: flex;
+            gap: 4px;
+            background: rgba(255, 255, 255, 0.06);
+            padding: 4px;
+            border-radius: var(--radius-sm);
+        }
+
+        .tab-btn {
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.5);
+            background: transparent;
+            border: none;
+            padding: 6px 16px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: var(--transition);
+            letter-spacing: 0.2px;
+            white-space: nowrap;
+            text-transform: uppercase;
+        }
+
+        .tab-btn:hover {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .tab-btn.active {
+            background: var(--bg-accent);
+            color: #ffffff;
+        }
+
+        /* ── Container ── */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ── Views ── */
+        .view {
+            animation: fadeUp 0.35s ease both;
+            padding-top: 20px;
+        }
+
+        .view.hide {
+            display: none !important;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ── Category Pills (Blinkit style) ── */
+        .category-scroll {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 4px 0 16px;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .category-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .category-pill {
+            flex-shrink: 0;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 6px 18px;
+            border-radius: var(--radius-full);
+            border: 2px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .category-pill:hover {
+            border-color: var(--bg-accent);
+            color: var(--text-primary);
+        }
+
+        .category-pill.active {
+            border-color: var(--bg-accent);
+            background: var(--bg-accent);
+            color: #ffffff;
+        }
+
+        .category-pill .emoji {
+            margin-right: 4px;
+        }
+
+        /* ── Search Bar ── */
+        .search-section {
+            margin-bottom: 20px;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: stretch;
+            gap: 0;
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            border: 2px solid var(--border);
+            transition: var(--transition);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .search-bar:focus-within {
+            border-color: var(--border-focus);
+            box-shadow: 0 0 0 4px rgba(255, 107, 53, 0.1);
+        }
+
+        .search-bar input {
+            flex: 1;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 400;
+            padding: 14px 18px;
+            border: none;
+            background: transparent;
+            color: var(--text-primary);
+            outline: none;
+            min-width: 160px;
+        }
+
+        .search-bar input::placeholder {
+            color: var(--text-tertiary);
+        }
+
+        .search-bar button {
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            background: var(--bg-accent);
+            color: #ffffff;
+            border: none;
+            padding: 14px 32px;
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+            letter-spacing: 0.3px;
+        }
+
+        .search-bar button:hover {
+            background: var(--bg-accent-hover);
+        }
+
+        .search-bar button:active {
+            transform: scale(0.97);
+        }
+
+        /* ── Schedule Controls ── */
+        .schedule-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            background: var(--bg-card);
+            padding: 14px 18px;
+            border-radius: var(--radius);
+            border: 2px solid var(--border);
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .schedule-controls label {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .schedule-controls input {
+            font-family: inherit;
+            font-size: 14px;
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+            border: 2px solid var(--border);
+            background: var(--bg-input);
+            color: var(--text-primary);
+            outline: none;
+            transition: var(--transition);
+            min-width: 110px;
+        }
+
+        .schedule-controls input:focus {
+            border-color: var(--border-focus);
+            background: var(--bg-card);
+        }
+
+        .schedule-controls .btn-primary {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            background: var(--bg-accent);
+            color: #ffffff;
+            border: none;
+            padding: 8px 22px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: var(--transition);
+            margin-left: auto;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .schedule-controls .btn-primary:hover {
+            background: var(--bg-accent-hover);
+        }
+
+        .schedule-controls .btn-primary:active {
+            transform: scale(0.97);
+        }
+
+        /* ── Results Grid ── */
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+            gap: 16px;
+            margin-top: 4px;
+        }
+
+        /* ── Show Card (Blinkit style) ── */
+        .show-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 2px solid var(--border);
+            transition: var(--transition);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow);
+        }
+
+        .show-card:hover {
+            border-color: var(--bg-accent);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .show-card:active {
+            transform: scale(0.97);
+        }
+
+        .show-card .art {
+            position: relative;
+            padding-top: 140%;
+            background: var(--bg-input);
+            overflow: hidden;
+        }
+
+        .show-card .art img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .show-card:hover .art img {
+            transform: scale(1.05);
+        }
+
+        /* Badge on card */
+        .show-card .art .badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 12px;
+            border-radius: var(--radius-full);
+            background: var(--bg-accent);
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .show-card .art .badge.green {
+            background: var(--bg-green);
+        }
+
+        .show-card .art .badge.purple {
+            background: var(--bg-purple);
+        }
+
+        .show-card .art .badge.pink {
+            background: var(--bg-pink);
+        }
+
+        .show-card .info {
+            padding: 12px 14px 14px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .show-card .info h3 {
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.3;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .show-card .info .meta {
+            font-size: 12px;
+            font-weight: 400;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .show-card .info .meta .dot {
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            background: var(--text-tertiary);
+        }
+
+        .show-card .info .rating {
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+            font-weight: 700;
+            color: #f5a623;
+        }
+
+        .show-card .info .summary {
+            font-size: 12px;
+            line-height: 1.5;
+            color: var(--text-secondary);
+            margin-top: 4px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* ── Schedule List ── */
+        .schedule-list {
+            list-style: none;
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            border: 2px solid var(--border);
+            overflow: hidden;
+            margin-top: 4px;
+            box-shadow: var(--shadow);
+        }
+
+        .schedule-list li {
+            padding: 12px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            border-bottom: 1px solid var(--border);
+            transition: background 0.15s;
+        }
+
+        .schedule-list li:last-child {
+            border-bottom: none;
+        }
+
+        .schedule-list li:hover {
+            background: var(--bg-hover);
+        }
+
+        .schedule-list .show-name {
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .schedule-list .episode-name {
+            color: var(--text-secondary);
+            font-size: 13px;
+            flex: 1;
+            min-width: 100px;
+        }
+
+        .schedule-list .air-time {
+            font-size: 11px;
+            font-weight: 700;
+            color: #ffffff;
+            background: var(--bg-accent);
+            padding: 3px 14px;
+            border-radius: var(--radius-full);
+            white-space: nowrap;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        /* ── Detail View ── */
+        .detail-view {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            border: 2px solid var(--border);
+            padding: 24px 28px 28px;
+            animation: fadeUp 0.35s ease both;
+            margin-top: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .detail-view.hide {
+            display: none !important;
+        }
+
+        .detail-view .back-btn {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--bg-accent);
+            background: transparent;
+            border: none;
+            padding: 4px 0 14px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .detail-view .back-btn:hover {
+            color: var(--bg-accent-hover);
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 28px;
+        }
+
+        .detail-grid .poster img {
+            width: 100%;
+            border-radius: var(--radius-sm);
+            border: 2px solid var(--border);
+            background: var(--bg-input);
+        }
+
+        .detail-grid .info h2 {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            line-height: 1.2;
+            margin-bottom: 4px;
+        }
+
+        .detail-grid .info .genres {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin: 6px 0 10px;
+        }
+
+        .detail-grid .info .genres span {
+            font-size: 11px;
+            font-weight: 700;
+            background: var(--bg-input);
+            padding: 4px 14px;
+            border-radius: var(--radius-full);
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .detail-grid .info .status-badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            color: #ffffff;
+            background: var(--bg-green);
+            padding: 3px 16px;
+            border-radius: var(--radius-full);
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .detail-grid .info .status-badge.ended {
+            background: var(--text-tertiary);
+        }
+
+        .detail-grid .info .detail-meta {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin: 4px 0 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 16px;
+        }
+
+        .detail-grid .info .summary-text {
+            font-size: 14.5px;
+            line-height: 1.7;
+            color: var(--text-primary);
+            margin: 10px 0 14px;
+        }
+
+        .detail-grid .info .cast-section h4 {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .detail-grid .info .cast-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .detail-grid .info .cast-list span {
+            font-size: 12px;
+            font-weight: 500;
+            background: var(--bg-input);
+            padding: 4px 14px;
+            border-radius: var(--radius-full);
+            color: var(--text-primary);
+        }
+
+        .detail-grid .info .external-link {
+            display: inline-block;
+            margin-top: 14px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--bg-accent);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .detail-grid .info .external-link:hover {
+            color: var(--bg-accent-hover);
+            text-decoration: underline;
+        }
+
+        /* ── Loading & Empty ── */
+        .loading,
+        .empty {
+            text-align: center;
+            padding: 48px 20px;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .loading .spinner {
+            display: inline-block;
+            width: 28px;
+            height: 28px;
+            border: 3px solid var(--border);
+            border-top-color: var(--bg-accent);
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            margin-bottom: 10px;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .error {
+            background: #fef0eb;
+            color: #d93025;
+            padding: 12px 18px;
+            border-radius: var(--radius-sm);
+            border-left: 4px solid #d93025;
+            font-size: 13px;
+            margin: 8px 0;
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 820px) {
+            .header {
+                padding: 12px 16px;
+            }
+            .header-inner {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .header-right {
+                width: 100%;
+                overflow-x: auto;
+            }
+            .tab-group {
+                width: 100%;
+            }
+            .tab-btn {
+                flex: 1;
+                text-align: center;
+                font-size: 11px;
+                padding: 6px 10px;
+            }
+
+            .container {
+                padding: 0 16px;
+            }
+
+            .detail-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+            .detail-grid .poster {
+                max-width: 180px;
+                margin: 0 auto;
+            }
+            .detail-view {
+                padding: 16px;
+            }
+            .detail-grid .info h2 {
+                font-size: 22px;
+            }
+
+            .results-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 12px;
+            }
+
+            .schedule-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .schedule-controls .btn-primary {
+                margin-left: 0;
+            }
+
+            .search-bar {
+                flex-wrap: wrap;
+            }
+            .search-bar input {
+                width: 100%;
+                padding: 12px 16px;
+            }
+            .search-bar button {
+                width: 100%;
+                border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+                padding: 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding-bottom: 32px;
+            }
+            .header {
+                padding: 10px 12px;
+            }
+            .logo-text {
+                font-size: 18px;
+            }
+            .container {
+                padding: 0 12px;
+            }
+            .results-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+            .show-card .info {
+                padding: 10px 10px 12px;
+            }
+            .show-card .info h3 {
+                font-size: 12px;
+            }
+            .schedule-list li {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 3px;
+            }
+            .schedule-list .episode-name {
+                flex: unset;
+                min-width: unset;
+            }
+            .category-pill {
+                font-size: 11px;
+                padding: 4px 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ─── HEADER (Blinkit style) ─── -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="header-left">
+                <span class="logo-icon">📺</span>
+                <div>
+                    <span class="logo-text">TV<span>maze</span></span>
+                    <span class="header-sub">Explorer</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="tab-group">
+                    <button class="tab-btn active" data-view="search">🔍 Search</button>
+                    <button class="tab-btn" data-view="schedule">📅 TV</button>
+                    <button class="tab-btn" data-view="web-schedule">🌐 Streaming</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- ─── SEARCH VIEW ─── -->
+        <div id="view-search" class="view" role="tabpanel">
+            <!-- Category Pills -->
+            <div class="category-scroll" id="categoryScroll">
+                <span class="category-pill active" data-category="all"><span class="emoji">🔥</span> Trending</span>
+                <span class="category-pill" data-category="drama"><span class="emoji">🎭</span> Drama</span>
+                <span class="category-pill" data-category="comedy"><span class="emoji">😂</span> Comedy</span>
+                <span class="category-pill" data-category="action"><span class="emoji">⚡</span> Action</span>
+                <span class="category-pill" data-category="thriller"><span class="emoji">🔪</span> Thriller</span>
+                <span class="category-pill" data-category="sci-fi"><span class="emoji">🚀</span> Sci-Fi</span>
+                <span class="category-pill" data-category="romance"><span class="emoji">❤️</span> Romance</span>
+                <span class="category-pill" data-category="documentary"><span class="emoji">🎬</span> Documentary</span>
+            </div>
+
+            <div class="search-section">
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Search for a show…" autofocus />
+                    <button id="searchBtn">Search</button>
+                </div>
+            </div>
+            <div id="searchResults" class="results-grid"></div>
+        </div>
+
+        <!-- ─── SCHEDULE VIEW ─── -->
+        <div id="view-schedule" class="view hide" role="tabpanel">
+            <div class="schedule-controls">
+                <label for="scheduleCountry">Country</label>
+                <input type="text" id="scheduleCountry" placeholder="US, GB, etc." value="US" />
+                <label for="scheduleDate">Date</label>
+                <input type="date" id="scheduleDate" />
+                <button class="btn-primary" id="scheduleBtn">Get Schedule</button>
+            </div>
+            <div id="scheduleResults"></div>
+        </div>
+
+        <!-- ─── WEB SCHEDULE VIEW ─── -->
+        <div id="view-web-schedule" class="view hide" role="tabpanel">
+            <div class="schedule-controls">
+                <label for="webCountry">Country <span style="font-weight:400;color:var(--text-tertiary);">(optional)</span></label>
+                <input type="text" id="webCountry" placeholder="US, GB, or leave empty" />
+                <label for="webDate">Date</label>
+                <input type="date" id="webDate" />
+                <button class="btn-primary" id="webScheduleBtn">Get Streaming</button>
+            </div>
+            <div id="webScheduleResults"></div>
+        </div>
+
+        <!-- ─── DETAIL VIEW ─── -->
+        <div id="detailView" class="detail-view hide">
+            <button class="back-btn" id="backBtn">← Back</button>
+            <div id="detailContent"></div>
+        </div>
+
+    </div>
+
+    <script>
+        // ─── Config ───
+        const API_BASE = 'https://api.tvmaze.com';
+
+        // ─── DOM refs ───
+        const $ = (sel) => document.querySelector(sel);
+        const $$ = (sel) => document.querySelectorAll(sel);
+
+        const views = {
+            search: document.getElementById('view-search'),
+            schedule: document.getElementById('view-schedule'),
+            webSchedule: document.getElementById('view-web-schedule'),
+        };
+
+        const detailView = document.getElementById('detailView');
+        const detailContent = document.getElementById('detailContent');
+        const searchResults = document.getElementById('searchResults');
+        const scheduleResults = document.getElementById('scheduleResults');
+        const webScheduleResults = document.getElementById('webScheduleResults');
+
+        const searchInput = document.getElementById('searchInput');
+        const searchBtn = document.getElementById('searchBtn');
+        const scheduleCountry = document.getElementById('scheduleCountry');
+        const scheduleDate = document.getElementById('scheduleDate');
+        const scheduleBtn = document.getElementById('scheduleBtn');
+        const webCountry = document.getElementById('webCountry');
+        const webDate = document.getElementById('webDate');
+        const webScheduleBtn = document.getElementById('webScheduleBtn');
+        const backBtn = document.getElementById('backBtn');
+
+        let lastSearchQuery = '';
+        let currentCategory = 'all';
+        let allShowsCache = [];
+
+        // ─── Helpers ───
+        function stripHtml(html) {
+            const tmp = document.createElement('div');
+            tmp.innerHTML = html;
+            return tmp.textContent || tmp.innerText || '';
+        }
+
+        function formatDate(d) {
+            return d.toISOString().split('T')[0];
+        }
+
+        function getToday() {
+            return formatDate(new Date());
+        }
+
+        function getRandomBadge() {
+            const badges = ['green', 'purple', 'pink', ''];
+            return badges[Math.floor(Math.random() * badges.length)];
+        }
+
+        function showLoading(container) {
+            container.innerHTML = `
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <div>Loading…</div>
+                </div>
+            `;
+        }
+
+        function showEmpty(container, msg = 'No results found.') {
+            container.innerHTML = `<div class="empty">${msg}</div>`;
+        }
+
+        function showError(container, msg) {
+            container.innerHTML = `<div class="error">⚠️ ${msg}</div>`;
+        }
+
+        // ─── Navigation ───
+        function switchView(viewId) {
+            $$('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.view === viewId));
+            Object.keys(views).forEach(key => {
+                views[key].classList.toggle('hide', key !== viewId);
+            });
+            detailView.classList.add('hide');
+            if (viewId === 'schedule') loadSchedule();
+            if (viewId === 'web-schedule') loadWebSchedule();
+            if (viewId === 'search' && lastSearchQuery) {
+                searchInput.value = lastSearchQuery;
+                performSearch(lastSearchQuery);
+            }
+        }
+
+        $$('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => switchView(btn.dataset.view));
+        });
+
+        // ─── Category Pills ───
+        $$('.category-pill').forEach(pill => {
+            pill.addEventListener('click', () => {
+                $$('.category-pill').forEach(p => p.classList.remove('active'));
+                pill.classList.add('active');
+                currentCategory = pill.dataset.category;
+                if (lastSearchQuery) {
+                    performSearch(lastSearchQuery);
+                } else {
+                    // If no search, load some default shows
+                    loadDefaultShows();
+                }
+            });
+        });
+
+        // ─── Back ───
+        backBtn.addEventListener('click', () => {
+            detailView.classList.add('hide');
+            const activeTab = document.querySelector('.tab-btn.active');
+            if (activeTab) switchView(activeTab.dataset.view);
+        });
+
+        // ─── Load Default Shows ───
+        async function loadDefaultShows() {
+            showLoading(searchResults);
+            try {
+                // Fetch a few pages of shows
+                const res = await fetch(`${API_BASE}/shows?page=0`);
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const data = await res.json();
+                allShowsCache = data.slice(0, 30);
+                renderSearchResults(data.map(show => ({ show })));
+            } catch (err) {
+                showError(searchResults, err.message);
+            }
+        }
+
+        // ─── Search ───
+        async function performSearch(query) {
+            query = query.trim();
+            if (!query) {
+                loadDefaultShows();
+                return;
+            }
+            lastSearchQuery = query;
+            showLoading(searchResults);
+            try {
+                const res = await fetch(`${API_BASE}/search/shows?q=${encodeURIComponent(query)}`);
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const data = await res.json();
+
+                // Filter by category if not 'all'
+                let filtered = data;
+                if (currentCategory !== 'all') {
+                    filtered = data.filter(item =>
+                        item.show.genres && item.show.genres.some(g =>
+                            g.toLowerCase() === currentCategory.toLowerCase()
+                        )
+                    );
+                }
+                renderSearchResults(filtered.length ? filtered : data);
+            } catch (err) {
+                showError(searchResults, err.message);
+            }
+        }
+
+        function renderSearchResults(results) {
+            if (!results || !results.length) {
+                showEmpty(searchResults, 'No shows found. Try a different search or category.');
+                return;
+            }
+
+            // If results are from search, they have { show: ... } structure
+            // If from default, they might be plain shows
+            const items = results.map(item => {
+                const show = item.show || item;
+                return { show };
+            });
+
+            searchResults.innerHTML = items.map(({ show }) => {
+                const img = show.image?.medium || 'https://via.placeholder.com/300x420/e8ecf1/8a9aa8?text=No+Image';
+                const year = show.premiered ? show.premiered.split('-')[0] : '—';
+                const rating = show.rating?.average ? show.rating.average.toFixed(1) : '—';
+                const summary = show.summary ? stripHtml(show.summary).slice(0, 110) + '…' : '';
+                const badge = getRandomBadge();
+                const genreTag = show.genres && show.genres.length ? show.genres[0] : '';
+
+                return `
+                    <div class="show-card" data-id="${show.id}">
+                        <div class="art">
+                            <img src="${img}" alt="${show.name}" loading="lazy" 
+                                 onerror="this.src='https://via.placeholder.com/300x420/e8ecf1/8a9aa8?text=No+Image'" />
+                            ${genreTag ? `<span class="badge ${badge}">${genreTag}</span>` : ''}
+                        </div>
+                        <div class="info">
+                            <h3>${show.name}</h3>
+                            <div class="meta">
+                                <span>${year}</span>
+                                <span class="dot"></span>
+                                <span class="rating">★ ${rating}</span>
+                            </div>
+                            ${summary ? `<div class="summary">${summary}</div>` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.querySelectorAll('.show-card[data-id]').forEach(card => {
+                card.addEventListener('click', () => {
+                    const id = card.dataset.id;
+                    showDetail(id);
+                });
+            });
+        }
+
+        // ─── Detail ───
+        async function showDetail(id) {
+            detailView.classList.remove('hide');
+            Object.values(views).forEach(v => v.classList.add('hide'));
+            detailContent.innerHTML = `
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <div>Loading details…</div>
+                </div>
+            `;
+
+            try {
+                const [showRes, castRes, seasonsRes] = await Promise.all([
+                    fetch(`${API_BASE}/shows/${id}`),
+                    fetch(`${API_BASE}/shows/${id}/cast`),
+                    fetch(`${API_BASE}/shows/${id}/seasons`)
+                ]);
+
+                if (!showRes.ok) throw new Error('Show not found');
+                const show = await showRes.json();
+                const cast = castRes.ok ? await castRes.json() : [];
+                const seasons = seasonsRes.ok ? await seasonsRes.json() : [];
+
+                const img = show.image?.medium || 'https://via.placeholder.com/300x420/e8ecf1/8a9aa8?text=No+Image';
+                const genres = (show.genres || []).map(g => `<span>${g}</span>`).join('');
+                const statusClass = show.status?.toLowerCase() === 'ended' ? 'ended' : '';
+                const statusLabel = show.status || 'Unknown';
+                const year = show.premiered ? show.premiered.split('-')[0] : '—';
+                const rating = show.rating?.average ? show.rating.average.toFixed(1) : '—';
+                const network = show.network ? `${show.network.name}` : (show.webChannel?.name || '');
+                const country = show.network?.country?.name || show.webChannel?.country?.name || '';
+
+                const castHTML = cast.length ? `
+                    <div class="cast-section">
+                        <h4>Cast</h4>
+                        <div class="cast-list">
+                            ${cast.slice(0, 10).map(c => 
+                                `<span>${c.person.name} <span style="color:var(--text-tertiary);font-weight:400;">as</span> ${c.character.name}</span>`
+                            ).join('')}
+                            ${cast.length > 10 ? `<span style="color:var(--text-secondary);">+${cast.length - 10} more</span>` : ''}
+                        </div>
+                    </div>
+                ` : '';
+
+                const seasonsHTML = seasons.length ? `
+                    <div style="margin-top:10px;font-size:13px;color:var(--text-secondary);">
+                        <strong>${seasons.length}</strong> season${seasons.length > 1 ? 's' : ''} 
+                        · ${seasons.reduce((acc, s) => acc + (s.episodeOrder || 0), 0)} episodes total
+                    </div>
+                ` : '';
+
+                detailContent.innerHTML = `
+                    <div class="detail-grid">
+                        <div class="poster">
+                            <img src="${img}" alt="${show.name}" 
+                                 onerror="this.src='https://via.placeholder.com/300x420/e8ecf1/8a9aa8?text=No+Image'" />
+                        </div>
+                        <div class="info">
+                            <h2>${show.name}</h2>
+                            <div class="genres">${genres}</div>
+                            <div>
+                                <span class="status-badge ${statusClass}">${statusLabel}</span>
+                                <span style="margin-left:10px;color:var(--text-secondary);font-size:13px;">${year}</span>
+                                <span style="margin-left:10px;color:var(--text-secondary);font-size:13px;">★ ${rating}</span>
+                            </div>
+                            <div class="detail-meta">
+                                ${network ? `<span>📡 ${network}</span>` : ''}
+                                ${country ? `<span>${country}</span>` : ''}
+                                ${show.premiered ? `<span>Premiered: ${show.premiered}</span>` : ''}
+                            </div>
+                            ${show.summary ? `<div class="summary-text">${stripHtml(show.summary)}</div>` : ''}
+                            ${castHTML}
+                            ${seasonsHTML}
+                            ${show.officialSite ? `<a class="external-link" href="${show.officialSite}" target="_blank">Visit official site →</a>` : ''}
+                            <a class="external-link" href="${show.url}" target="_blank" style="margin-left:12px;">View on TVmaze →</a>
+                        </div>
+                    </div>
+                `;
+            } catch (err) {
+                detailContent.innerHTML = `<div class="error">⚠️ ${err.message}</div>`;
+            }
+        }
+
+        // ─── Schedule ───
+        async function loadSchedule(country = 'US', date = null) {
+            if (!date) {
+                date = getToday();
+                scheduleDate.value = date;
+            }
+            showLoading(scheduleResults);
+            try {
+                const url = `${API_BASE}/schedule?country=${encodeURIComponent(country)}&date=${date}`;
+                const res = await fetch(url);
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const data = await res.json();
+                renderSchedule(data, scheduleResults);
+            } catch (err) {
+                showError(scheduleResults, err.message);
+            }
+        }
+
+        function renderSchedule(data, container) {
+            if (!data || !data.length) {
+                showEmpty(container, 'No episodes scheduled for this date.');
+                return;
+            }
+            const items = data.slice(0, 60);
+            container.innerHTML = `
+                <ul class="schedule-list">
+                    ${items.map(item => `
+                        <li>
+                            <span class="show-name">${item.show?.name || 'Unknown Show'}</span>
+                            <span class="episode-name">${item.name || 'Episode TBD'}</span>
+                            <span class="air-time">S${item.season}E${item.number || '?'}</span>
+                        </li>
+                    `).join('')}
+                    ${data.length > 60 ? `<li style="justify-content:center;color:var(--text-secondary);font-size:13px;padding:12px;">+ ${data.length - 60} more episodes</li>` : ''}
+                </ul>
+            `;
+        }
+
+        // ─── Web Schedule ───
+        async function loadWebSchedule(country = '', date = null) {
+            if (!date) {
+                date = getToday();
+                webDate.value = date;
+            }
+            showLoading(webScheduleResults);
+            try {
+                let url = `${API_BASE}/schedule/web?date=${date}`;
+                if (country && country.trim()) {
+                    url += `&country=${encodeURIComponent(country.trim())}`;
+                }
+                const res = await fetch(url);
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const data = await res.json();
+                renderSchedule(data, webScheduleResults);
+            } catch (err) {
+                showError(webScheduleResults, err.message);
+            }
+        }
+
+        // ─── Event Listeners ───
+        searchBtn.addEventListener('click', () => performSearch(searchInput.value));
+        searchInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') performSearch(searchInput.value);
+        });
+
+        scheduleBtn.addEventListener('click', () => {
+            const country = scheduleCountry.value.trim() || 'US';
+            const date = scheduleDate.value || null;
+            loadSchedule(country, date);
+        });
+        scheduleDate.addEventListener('change', () => {
+            const country = scheduleCountry.value.trim() || 'US';
+            loadSchedule(country, scheduleDate.value);
+        });
+
+        webScheduleBtn.addEventListener('click', () => {
+            const country = webCountry.value.trim() || '';
+            const date = webDate.value || null;
+            loadWebSchedule(country, date);
+        });
+        webDate.addEventListener('change', () => {
+            const country = webCountry.value.trim() || '';
+            loadWebSchedule(country, webDate.value);
+        });
+
+        // ─── Init ───
+        document.addEventListener('DOMContentLoaded', () => {
+            const today = getToday();
+            scheduleDate.value = today;
+            webDate.value = today;
+            loadSchedule('US', today);
+            loadDefaultShows();
+            searchInput.focus();
+        });
+
+        // ─── Keyboard: Cmd+K / Ctrl+K ───
+        document.addEventListener('keydown', (e) => {
+            if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+                e.preventDefault();
+                switchView('search');
+                searchInput.focus();
+                searchInput.select();
+            }
+        });
+    </script>
+
+</body>
+</html>
